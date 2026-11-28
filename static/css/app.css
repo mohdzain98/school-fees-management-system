@@ -1,0 +1,32 @@
+:root {
+  --collected: #1f9d6b;
+  --pending: #e07b39;
+}
+
+body { background: var(--bs-tertiary-bg); }
+
+.card { border: 0; box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
+
+.stat-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--bs-secondary-color); }
+.stat-value { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.text-collected { color: var(--collected); }
+.text-pending { color: var(--pending); }
+
+.progress-thin { height: 6px; }
+.progress-thin .progress-bar { background: var(--collected); }
+
+/* Charts drawn by svg-chart.js */
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--bs-body-color); font-size: 12px; }
+.chart .axis line { stroke: var(--bs-border-color); }
+.chart .muted { fill: var(--bs-secondary-color); }
+.chart .seg-collected { fill: var(--collected); }
+.chart .seg-pending { fill: var(--pending); }
+.chart rect, .chart path { transition: opacity .15s; }
+.chart rect:hover, .chart path:hover { opacity: .8; }
+.legend-swatch { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+
+.row-flash { animation: row-flash 1.6s ease-out; }
+@keyframes row-flash { from { background: rgb(31 157 107 / 25%); } to { background: transparent; } }
