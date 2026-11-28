@@ -1,6 +1,6 @@
 # Revamp plan — School Fees Management System
 
-Status: **approved, in progress** · Branch: `revamp` · Nothing pushed until approved.
+Status: **done — see README** · Branch: `revamp` · Nothing pushed until approved.
 
 ## Goals
 - Python clearly leads the language bar; JavaScript is second (own code only, no vendored libs).
