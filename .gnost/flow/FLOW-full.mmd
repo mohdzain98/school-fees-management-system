@@ -1,0 +1,27 @@
+flowchart TD
+  fees___init___py["fees/__init__.py"]
+  fees_api_py["fees/api.py"]
+  fees_classes_py["fees/classes.py"]
+  fees_models_py["fees/models.py"]
+  fees_payments_py["fees/payments.py"]
+  fees_reports_py["fees/reports.py"]
+  fees_services_py["fees/services.py"]
+  fees_students_py["fees/students.py"]
+  fees___init___py -.-> fees_api_py
+  fees___init___py -.-> fees_classes_py
+  fees___init___py --> fees_models_py
+  fees___init___py -.-> fees_payments_py
+  fees___init___py -.-> fees_reports_py
+  fees___init___py --> fees_services_py
+  fees___init___py -.-> fees_students_py
+  fees_api_py --> fees_models_py
+  fees_api_py --> fees_services_py
+  fees_classes_py --> fees_models_py
+  fees_classes_py --> fees_services_py
+  fees_payments_py --> fees_models_py
+  fees_payments_py --> fees_services_py
+  fees_reports_py --> fees_models_py
+  fees_reports_py --> fees_services_py
+  fees_services_py --> fees_models_py
+  fees_students_py --> fees_models_py
+  fees_students_py --> fees_services_py

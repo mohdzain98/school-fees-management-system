@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-560.0 -552.6 1112.8 1122.0" width="900" height="907" role="img" aria-labelledby="t">
+<title id="t">Project map of school-fees-management-system: 14 files</title>
+<style>
+  .b { stroke:#4f7cff; stroke-opacity:.35; fill:none }
+  .l { stroke:#2da44e; stroke-opacity:.45; fill:none; stroke-width:1.2 }
+  .d { fill:#4f7cff } .c { fill:#4f7cff; fill-opacity:.35; stroke:#4f7cff; stroke-width:1.5 }
+  .f { fill:#8b949e } .t { fill:#d29922 } .e { fill:#2da44e; stroke:#2da44e; stroke-width:2 }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         dominant-baseline:central; paint-order:stroke; stroke:#ffffff; stroke-width:3px;
+         stroke-linejoin:round; fill:#1f2328 }
+  text.fl { font-size:10px; fill:#656d76; stroke-width:0 }
+  text.tl { font-size:12px; font-weight:600; fill:#9a6700; stroke-width:0 }
+  text.el { font-size:13px; font-weight:700; fill:#1a7f37; stroke-width:0 }
+  text.dl { font-size:12px; font-weight:700 }
+  text.rl { font-size:15px; font-weight:700; text-anchor:middle }
+  @media (prefers-color-scheme: dark) {
+    text { stroke:#0d1117; fill:#e6edf3 }
+    text.fl { fill:#8b949e } text.tl { fill:#d29922 } text.el { fill:#3fb950 }
+  }
+</style>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="33.4" y2="-146.2"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="-438.7" y2="-100.1"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="-351.8" y2="-280.6"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="-195.2" y2="-405.4"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="0.0" y2="-450.0"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="195.2" y2="-405.4"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="351.8" y2="-280.6"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="438.7" y2="-100.1"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="-146.2" x2="438.7" y2="100.1"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="33.4" y2="146.2"/>
+<line class="b" stroke-width="1.5" x1="33.4" y1="146.2" x2="66.8" y2="292.5"/>
+<line class="b" stroke-width="1.5" x1="66.8" y1="292.5" x2="351.8" y2="280.6"/>
+<line class="b" stroke-width="1.5" x1="66.8" y1="292.5" x2="195.2" y2="405.4"/>
+<line class="b" stroke-width="1.5" x1="66.8" y1="292.5" x2="0.0" y2="450.0"/>
+<line class="b" stroke-width="1.5" x1="66.8" y1="292.5" x2="-195.2" y2="405.4"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-351.8" y2="280.6"/>
+<line class="b" stroke-width="3" x1="0.0" y1="0.0" x2="-438.7" y2="100.1"/>
+<path class="l" d="M-438.7,-100.1 Q-359.2,-173.0 -351.8,-280.6"/>
+<path class="l" d="M-438.7,-100.1 Q-285.7,-227.8 -195.2,-405.4"/>
+<path class="l" d="M-438.7,-100.1 Q-194.4,-243.8 0.0,-450.0"/>
+<path class="l" d="M-438.7,-100.1 Q-104.4,-216.7 195.2,-405.4"/>
+<path class="l" d="M-438.7,-100.1 Q-34.5,-151.4 351.8,-280.6"/>
+<path class="l" d="M-438.7,-100.1 Q-0.0,-60.1 438.7,-100.1"/>
+<path class="l" d="M-438.7,-100.1 Q-8.9,39.0 438.7,100.1"/>
+<path class="l" d="M-351.8,280.6 Q-356.3,81.3 -438.7,-100.1"/>
+<path class="l" d="M-351.8,280.6 Q-139.9,-67.4 0.0,-450.0"/>
+<circle class="d" cx="0.0" cy="0.0" r="23.0"/>
+<circle class="d" cx="33.4" cy="-146.2" r="8.8"/>
+<circle class="e" cx="-438.7" cy="-100.1" r="8.0"/>
+<circle class="f" cx="-351.8" cy="-280.6" r="4.5"/>
+<circle class="f" cx="-195.2" cy="-405.4" r="4.5"/>
+<circle class="t" cx="0.0" cy="-450.0" r="7.8"/>
+<circle class="f" cx="195.2" cy="-405.4" r="4.5"/>
+<circle class="f" cx="351.8" cy="-280.6" r="4.5"/>
+<circle class="t" cx="438.7" cy="-100.1" r="7.2"/>
+<circle class="f" cx="438.7" cy="100.1" r="4.5"/>
+<circle class="d" cx="33.4" cy="146.2" r="8.0"/>
+<circle class="d" cx="66.8" cy="292.5" r="8.0"/>
+<circle class="f" cx="351.8" cy="280.6" r="3.0"/>
+<circle class="f" cx="195.2" cy="405.4" r="3.0"/>
+<circle class="f" cx="0.0" cy="450.0" r="3.0"/>
+<circle class="f" cx="-195.2" cy="405.4" r="3.0"/>
+<circle class="e" cx="-351.8" cy="280.6" r="8.0"/>
+<circle class="f" cx="-438.7" cy="100.1" r="3.0"/>
+<text class="rl"><tspan x="0" y="0">school-fees-management-system</tspan></text>
+<text class="dl" text-anchor="start" x="48.2" y="-146.2" transform="rotate(-77.14 33.4 -146.2)">fees</text>
+<text class="el" text-anchor="end" x="-452.7" y="-100.1" transform="rotate(12.86 -438.7 -100.1)">__init__.py</text>
+<text class="fl" text-anchor="end" x="-362.3" y="-280.6" transform="rotate(38.57 -351.8 -280.6)">api.py</text>
+<text class="fl" text-anchor="end" x="-205.7" y="-405.4" transform="rotate(64.29 -195.2 -405.4)">classes.py</text>
+<text class="tl" text-anchor="start" x="13.8" y="-450.0" transform="rotate(-90.00 0.0 -450.0)">models.py</text>
+<text class="fl" text-anchor="start" x="205.7" y="-405.4" transform="rotate(-64.29 195.2 -405.4)">payments.py</text>
+<text class="fl" text-anchor="start" x="362.3" y="-280.6" transform="rotate(-38.57 351.8 -280.6)">reports.py</text>
+<text class="tl" text-anchor="start" x="451.9" y="-100.1" transform="rotate(-12.86 438.7 -100.1)">services.py</text>
+<text class="fl" text-anchor="start" x="449.2" y="100.1" transform="rotate(12.86 438.7 100.1)">students.py</text>
+<text class="dl" text-anchor="start" x="47.4" y="146.2" transform="rotate(77.14 33.4 146.2)">static</text>
+<text class="dl" text-anchor="start" x="80.8" y="292.5" transform="rotate(77.14 66.8 292.5)">js</text>
+<text class="fl" text-anchor="start" x="360.8" y="280.6" transform="rotate(38.57 351.8 280.6)">fee-form.js</text>
+<text class="fl" text-anchor="start" x="204.2" y="405.4" transform="rotate(64.29 195.2 405.4)">payments.js</text>
+<text class="fl" text-anchor="start" x="9.0" y="450.0" transform="rotate(90.00 0.0 450.0)">svg-chart.js</text>
+<text class="fl" text-anchor="end" x="-204.2" y="405.4" transform="rotate(295.71 -195.2 405.4)">table-filter.js</text>
+<text class="el" text-anchor="end" x="-365.8" y="280.6" transform="rotate(321.43 -351.8 280.6)">seed.py</text>
+<text class="fl" text-anchor="end" x="-447.7" y="100.1" transform="rotate(347.14 -438.7 100.1)">wsgi.py</text>
+</svg>

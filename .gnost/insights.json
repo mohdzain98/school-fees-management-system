@@ -1,0 +1,1174 @@
+{
+  "schema_version": "1.5",
+  "generator": {
+    "name": "gnost",
+    "version": "0.8.1"
+  },
+  "project": {
+    "name": "school-fees-management-system",
+    "languages": {
+      "javascript": 4,
+      "python": 10
+    },
+    "framework": "Flask",
+    "files": 14,
+    "parsers": {
+      "javascript": "tree-sitter",
+      "python": "ast"
+    }
+  },
+  "entry_points": [
+    {
+      "file": "fees/__init__.py",
+      "reason": "Flask app initialization",
+      "priority": "primary"
+    },
+    {
+      "file": "seed.py",
+      "reason": "__main__ guard",
+      "priority": "secondary"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "handler": "landing",
+      "file": "fees/reports.py",
+      "line": 18,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/api/students",
+      "handler": "students",
+      "file": "fees/api.py",
+      "line": 25,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/api/students/<int:student_id>/payments",
+      "handler": "add_payment",
+      "file": "fees/api.py",
+      "line": 32,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/api/summary",
+      "handler": "summary",
+      "file": "fees/api.py",
+      "line": 52,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "handler": "index",
+      "file": "fees/classes.py",
+      "line": 19,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "handler": "create",
+      "file": "fees/classes.py",
+      "line": 25,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/classes/<int:class_id>/delete",
+      "handler": "delete",
+      "file": "fees/classes.py",
+      "line": 49,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "handler": "dashboard",
+      "file": "fees/reports.py",
+      "line": 25,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/payments",
+      "handler": "index",
+      "file": "fees/payments.py",
+      "line": 19,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/payments/<int:student_id>",
+      "handler": "create",
+      "file": "fees/payments.py",
+      "line": 28,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/students",
+      "handler": "index",
+      "file": "fees/students.py",
+      "line": 63,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/students/<int:student_id>",
+      "handler": "detail",
+      "file": "fees/students.py",
+      "line": 105,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/students/<int:student_id>/delete",
+      "handler": "delete",
+      "file": "fees/students.py",
+      "line": 140,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/students/<int:student_id>/edit",
+      "handler": "edit",
+      "file": "fees/students.py",
+      "line": 112,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/students/<int:student_id>/edit",
+      "handler": "edit",
+      "file": "fees/students.py",
+      "line": 112,
+      "framework": "Flask"
+    },
+    {
+      "method": "GET",
+      "path": "/students/new",
+      "handler": "create",
+      "file": "fees/students.py",
+      "line": 77,
+      "framework": "Flask"
+    },
+    {
+      "method": "POST",
+      "path": "/students/new",
+      "handler": "create",
+      "file": "fees/students.py",
+      "line": 77,
+      "framework": "Flask"
+    }
+  ],
+  "change_history": {
+    "available": true,
+    "reason": null,
+    "window_days": 365,
+    "commits_analyzed": 13,
+    "files": [
+      {
+        "path": "fees/__init__.py",
+        "score": 50.0,
+        "commits": 2,
+        "authors": 1,
+        "recent_commits": 2,
+        "lines_added": 57,
+        "lines_removed": 4,
+        "last_changed": "2026-11-28"
+      },
+      {
+        "path": "fees/payments.py",
+        "score": 50.0,
+        "commits": 2,
+        "authors": 1,
+        "recent_commits": 2,
+        "lines_added": 41,
+        "lines_removed": 2,
+        "last_changed": "2026-11-28"
+      },
+      {
+        "path": "fees/reports.py",
+        "score": 50.0,
+        "commits": 2,
+        "authors": 1,
+        "recent_commits": 2,
+        "lines_added": 37,
+        "lines_removed": 4,
+        "last_changed": "2026-11-28"
+      },
+      {
+        "path": "fees/services.py",
+        "score": 50.0,
+        "commits": 2,
+        "authors": 1,
+        "recent_commits": 2,
+        "lines_added": 143,
+        "lines_removed": 1,
+        "last_changed": "2026-11-28"
+      },
+      {
+        "path": "fees/students.py",
+        "score": 50.0,
+        "commits": 2,
+        "authors": 1,
+        "recent_commits": 2,
+        "lines_added": 147,
+        "lines_removed": 1,
+        "last_changed": "2026-11-28"
+      }
+    ]
+  },
+  "risk": {
+    "threshold": 20.0,
+    "files": []
+  },
+  "quickstart": {
+    "prerequisites": [
+      {
+        "text": "Python >=3.11",
+        "source": "pyproject.toml",
+        "command": false
+      }
+    ],
+    "install": [
+      {
+        "text": "pip install -e .",
+        "source": "pyproject.toml",
+        "command": true
+      },
+      {
+        "text": "pip install -e \".[dev]\"",
+        "source": "pyproject.toml",
+        "command": true
+      },
+      {
+        "text": "make install",
+        "source": "Makefile",
+        "command": true
+      }
+    ],
+    "build": [],
+    "run": [
+      {
+        "text": "make run",
+        "source": "Makefile",
+        "command": true
+      }
+    ],
+    "test": [
+      {
+        "text": "pytest",
+        "source": "pyproject.toml",
+        "command": true
+      },
+      {
+        "text": "make test",
+        "source": "Makefile",
+        "command": true
+      },
+      {
+        "text": "make check",
+        "source": "Makefile",
+        "command": true
+      }
+    ],
+    "environment": []
+  },
+  "architecture": {
+    "configured": false,
+    "rules": 0,
+    "edges_checked": 0,
+    "fail": false,
+    "violations": []
+  },
+  "flows": [
+    {
+      "kind": "route",
+      "label": "GET /students/new",
+      "size": 8,
+      "truncated": false,
+      "entry": {
+        "function": "create",
+        "file": "fees/students.py",
+        "line": 77,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "_all_classes",
+            "file": "fees/students.py",
+            "line": 26,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "_apply_form",
+            "file": "fees/students.py",
+            "line": 31,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "make_roll_no",
+                "file": "fees/services.py",
+                "line": 48,
+                "repeat": false,
+                "calls": [
+                  {
+                    "function": "parse_amount",
+                    "file": "fees/services.py",
+                    "line": 34,
+                    "repeat": false,
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "function": "roll_no_taken",
+                "file": "fees/services.py",
+                "line": 56,
+                "repeat": false,
+                "calls": []
+              },
+              {
+                "function": "parse_amount",
+                "file": "fees/services.py",
+                "line": 34,
+                "repeat": true,
+                "calls": []
+              },
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          },
+          {
+            "function": "parse_amount",
+            "file": "fees/services.py",
+            "line": 34,
+            "repeat": true,
+            "calls": []
+          },
+          {
+            "function": "record_payment",
+            "file": "fees/services.py",
+            "line": 64,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": true,
+                "calls": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "POST /students/new",
+      "size": 8,
+      "truncated": false,
+      "entry": {
+        "function": "create",
+        "file": "fees/students.py",
+        "line": 77,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "_all_classes",
+            "file": "fees/students.py",
+            "line": 26,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "_apply_form",
+            "file": "fees/students.py",
+            "line": 31,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "make_roll_no",
+                "file": "fees/services.py",
+                "line": 48,
+                "repeat": false,
+                "calls": [
+                  {
+                    "function": "parse_amount",
+                    "file": "fees/services.py",
+                    "line": 34,
+                    "repeat": false,
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "function": "roll_no_taken",
+                "file": "fees/services.py",
+                "line": 56,
+                "repeat": false,
+                "calls": []
+              },
+              {
+                "function": "parse_amount",
+                "file": "fees/services.py",
+                "line": 34,
+                "repeat": true,
+                "calls": []
+              },
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          },
+          {
+            "function": "parse_amount",
+            "file": "fees/services.py",
+            "line": 34,
+            "repeat": true,
+            "calls": []
+          },
+          {
+            "function": "record_payment",
+            "file": "fees/services.py",
+            "line": 64,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": true,
+                "calls": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /students/<int:student_id>/edit",
+      "size": 7,
+      "truncated": false,
+      "entry": {
+        "function": "edit",
+        "file": "fees/students.py",
+        "line": 112,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "_all_classes",
+            "file": "fees/students.py",
+            "line": 26,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "_apply_form",
+            "file": "fees/students.py",
+            "line": 31,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "make_roll_no",
+                "file": "fees/services.py",
+                "line": 48,
+                "repeat": false,
+                "calls": [
+                  {
+                    "function": "parse_amount",
+                    "file": "fees/services.py",
+                    "line": 34,
+                    "repeat": false,
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "function": "roll_no_taken",
+                "file": "fees/services.py",
+                "line": 56,
+                "repeat": false,
+                "calls": []
+              },
+              {
+                "function": "parse_amount",
+                "file": "fees/services.py",
+                "line": 34,
+                "repeat": true,
+                "calls": []
+              },
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "POST /students/<int:student_id>/edit",
+      "size": 7,
+      "truncated": false,
+      "entry": {
+        "function": "edit",
+        "file": "fees/students.py",
+        "line": 112,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "_all_classes",
+            "file": "fees/students.py",
+            "line": 26,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "_apply_form",
+            "file": "fees/students.py",
+            "line": 31,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "make_roll_no",
+                "file": "fees/services.py",
+                "line": 48,
+                "repeat": false,
+                "calls": [
+                  {
+                    "function": "parse_amount",
+                    "file": "fees/services.py",
+                    "line": 34,
+                    "repeat": false,
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "function": "roll_no_taken",
+                "file": "fees/services.py",
+                "line": 56,
+                "repeat": false,
+                "calls": []
+              },
+              {
+                "function": "parse_amount",
+                "file": "fees/services.py",
+                "line": 34,
+                "repeat": true,
+                "calls": []
+              },
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "POST /api/students/<int:student_id>/payments",
+      "size": 4,
+      "truncated": false,
+      "entry": {
+        "function": "add_payment",
+        "file": "fees/api.py",
+        "line": 32,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "record_payment",
+            "file": "fees/services.py",
+            "line": 64,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          },
+          {
+            "function": "parse_amount",
+            "file": "fees/services.py",
+            "line": 34,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "POST /payments/<int:student_id>",
+      "size": 4,
+      "truncated": false,
+      "entry": {
+        "function": "create",
+        "file": "fees/payments.py",
+        "line": 28,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "parse_amount",
+            "file": "fees/services.py",
+            "line": 34,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "record_payment",
+            "file": "fees/services.py",
+            "line": 64,
+            "repeat": false,
+            "calls": [
+              {
+                "function": "format_inr",
+                "file": "fees/services.py",
+                "line": 15,
+                "repeat": false,
+                "calls": []
+              }
+            ]
+          },
+          {
+            "function": "format_inr",
+            "file": "fees/services.py",
+            "line": 15,
+            "repeat": true,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /",
+      "size": 3,
+      "truncated": false,
+      "entry": {
+        "function": "landing",
+        "file": "fees/reports.py",
+        "line": 18,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "class_summary",
+            "file": "fees/services.py",
+            "line": 101,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "overall_totals",
+            "file": "fees/services.py",
+            "line": 139,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /api/summary",
+      "size": 3,
+      "truncated": false,
+      "entry": {
+        "function": "summary",
+        "file": "fees/api.py",
+        "line": 52,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "class_summary",
+            "file": "fees/services.py",
+            "line": 101,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "overall_totals",
+            "file": "fees/services.py",
+            "line": 139,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /dashboard",
+      "size": 3,
+      "truncated": false,
+      "entry": {
+        "function": "dashboard",
+        "file": "fees/reports.py",
+        "line": 25,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "class_summary",
+            "file": "fees/services.py",
+            "line": 101,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "overall_totals",
+            "file": "fees/services.py",
+            "line": 139,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /students",
+      "size": 3,
+      "truncated": false,
+      "entry": {
+        "function": "index",
+        "file": "fees/students.py",
+        "line": 63,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "search_students",
+            "file": "fees/services.py",
+            "line": 81,
+            "repeat": false,
+            "calls": []
+          },
+          {
+            "function": "_all_classes",
+            "file": "fees/students.py",
+            "line": 26,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /api/students",
+      "size": 2,
+      "truncated": false,
+      "entry": {
+        "function": "students",
+        "file": "fees/api.py",
+        "line": 25,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "search_students",
+            "file": "fees/services.py",
+            "line": 81,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "GET /classes",
+      "size": 2,
+      "truncated": false,
+      "entry": {
+        "function": "index",
+        "file": "fees/classes.py",
+        "line": 19,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "class_summary",
+            "file": "fees/services.py",
+            "line": 101,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "label": "POST /classes",
+      "size": 2,
+      "truncated": false,
+      "entry": {
+        "function": "create",
+        "file": "fees/classes.py",
+        "line": 25,
+        "repeat": false,
+        "calls": [
+          {
+            "function": "parse_amount",
+            "file": "fees/services.py",
+            "line": 34,
+            "repeat": false,
+            "calls": []
+          }
+        ]
+      }
+    }
+  ],
+  "callgraph": {
+    "functions": 39,
+    "edges": 31,
+    "unparsed_files": []
+  },
+  "layers": {
+    "entry": [
+      "fees/__init__.py"
+    ],
+    "core": [
+      "fees/api.py",
+      "fees/classes.py",
+      "fees/payments.py",
+      "fees/reports.py",
+      "fees/services.py",
+      "fees/students.py"
+    ],
+    "leaf": [
+      "fees/models.py"
+    ]
+  },
+  "first_files": [
+    {
+      "path": "fees/__init__.py",
+      "reason": "Primary entry point into the application",
+      "score": 29.5
+    },
+    {
+      "path": "seed.py",
+      "reason": "Primary entry point into the application",
+      "score": 6.0
+    },
+    {
+      "path": "fees/api.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 3.0
+    },
+    {
+      "path": "fees/classes.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 3.0
+    },
+    {
+      "path": "fees/payments.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 3.0
+    },
+    {
+      "path": "fees/reports.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 3.0
+    },
+    {
+      "path": "fees/students.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 3.0
+    },
+    {
+      "path": "fees/services.py",
+      "reason": "Core logic file referenced by multiple execution paths",
+      "score": 2.5
+    },
+    {
+      "path": "fees/models.py",
+      "reason": "Frequently involved in execution flow",
+      "score": 2.0
+    },
+    {
+      "path": "wsgi.py",
+      "reason": "Frequently involved in execution flow",
+      "score": 0.5
+    }
+  ],
+  "hotspots": [
+    {
+      "file": "fees/services.py",
+      "score": 29.5,
+      "fan_in": 6,
+      "fan_out": 1,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/models.py",
+      "score": 26.5,
+      "fan_in": 8,
+      "fan_out": 0,
+      "depth": 1,
+      "layer": "leaf"
+    },
+    {
+      "file": "fees/api.py",
+      "score": 14.5,
+      "fan_in": 1,
+      "fan_out": 2,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/classes.py",
+      "score": 14.5,
+      "fan_in": 1,
+      "fan_out": 2,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/payments.py",
+      "score": 14.5,
+      "fan_in": 1,
+      "fan_out": 2,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/reports.py",
+      "score": 14.5,
+      "fan_in": 1,
+      "fan_out": 2,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/students.py",
+      "score": 14.5,
+      "fan_in": 1,
+      "fan_out": 2,
+      "depth": 1,
+      "layer": "core"
+    },
+    {
+      "file": "fees/__init__.py",
+      "score": 11.0,
+      "fan_in": 2,
+      "fan_out": 7,
+      "depth": 0,
+      "layer": "entry"
+    },
+    {
+      "file": "seed.py",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 2,
+      "depth": 0,
+      "layer": "unknown"
+    },
+    {
+      "file": "static/js/fee-form.js",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 0,
+      "depth": 0,
+      "layer": "unknown"
+    },
+    {
+      "file": "static/js/payments.js",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 0,
+      "depth": 0,
+      "layer": "unknown"
+    },
+    {
+      "file": "static/js/svg-chart.js",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 0,
+      "depth": 0,
+      "layer": "unknown"
+    },
+    {
+      "file": "static/js/table-filter.js",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 0,
+      "depth": 0,
+      "layer": "unknown"
+    },
+    {
+      "file": "wsgi.py",
+      "score": 0.0,
+      "fan_in": 0,
+      "fan_out": 1,
+      "depth": 0,
+      "layer": "unknown"
+    }
+  ],
+  "caution_areas": [],
+  "cycles": [],
+  "graph": {
+    "nodes": [
+      "fees/__init__.py",
+      "fees/api.py",
+      "fees/classes.py",
+      "fees/models.py",
+      "fees/payments.py",
+      "fees/reports.py",
+      "fees/services.py",
+      "fees/students.py",
+      "seed.py",
+      "static/js/fee-form.js",
+      "static/js/payments.js",
+      "static/js/svg-chart.js",
+      "static/js/table-filter.js",
+      "wsgi.py"
+    ],
+    "edges": [
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/api.py",
+        "deferred": true
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/classes.py",
+        "deferred": true
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/payments.py",
+        "deferred": true
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/reports.py",
+        "deferred": true
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/__init__.py",
+        "target": "fees/students.py",
+        "deferred": true
+      },
+      {
+        "source": "fees/api.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/api.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/classes.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/classes.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/payments.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/payments.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/reports.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/reports.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/services.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/students.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "fees/students.py",
+        "target": "fees/services.py",
+        "deferred": false
+      },
+      {
+        "source": "seed.py",
+        "target": "fees/__init__.py",
+        "deferred": false
+      },
+      {
+        "source": "seed.py",
+        "target": "fees/models.py",
+        "deferred": false
+      },
+      {
+        "source": "wsgi.py",
+        "target": "fees/__init__.py",
+        "deferred": false
+      }
+    ]
+  },
+  "stats": {
+    "files": 14,
+    "entry_points": 2,
+    "routes": 17,
+    "reachable_files": 8,
+    "edges": 21,
+    "cycles_import_time": 0,
+    "cycles_deferred": 0
+  }
+}

@@ -1,0 +1,1736 @@
+{
+  "id": "7d6453ae-0c95-4709-804c-25159f7fbd42",
+  "timestamp": "2026-11-29T01:37:36.173000",
+  "target_path": "/Users/mohdzain/Documents/GitHub/school-fees-management-system",
+  "findings": [
+    {
+      "id": "0f6fe373-c3e9-49e6-910f-f5779b2292c1",
+      "title": "Invalid argument type",
+      "description": "Invalid argument type -- 1 occurrence(s)",
+      "details": "A function argument was passed with the wrong type. The type checker expected a different type than what was provided.",
+      "clubbed": {
+        "lines": [
+          45
+        ],
+        "messages": [
+          "Argument 2 to \"make_roll_no\" has incompatible type \"Any | None\"; expected \"str | int\""
+        ]
+      },
+      "category": "quality",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/students.py",
+        "line_number": 45,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "arg-type",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Ensure argument types match the expected parameter types.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871183",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "arg-type",
+        "priority_score": 71.0,
+        "cross_references": [
+          "ef5c4f4e-f554-44e5-85d9-b2867d9d13b1",
+          "9ffc0462-0dc9-4855-be61-0b23c1f1b73c",
+          "0bea42ff-a039-42f2-8425-8520f2ad55d9"
+        ],
+        "file_issue_count": 4,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "df1d7f4b-ce70-40cd-8e1c-ee74fb30958b",
+      "title": "Undefined name",
+      "description": "Undefined name -- 3 occurrence(s)",
+      "details": "A variable, function, class, or module is referenced before it's defined or imported. Common causes: missing import, typo, wrong scope, or using a symbol before its definition.",
+      "clubbed": {
+        "lines": [
+          27,
+          45,
+          93
+        ],
+        "messages": [
+          "Name \"db.Model\" is not defined",
+          "Name \"db.Model\" is not defined",
+          "Name \"db.Model\" is not defined"
+        ]
+      },
+      "category": "quality",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/models.py",
+        "line_number": 27,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "name-defined",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Define or import the name before use; fix scope/order of definitions.",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871061",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "name-defined",
+        "priority_score": 69.0,
+        "file_issue_count": 3,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "29e97db1-6d05-4642-ba24-24429b0e382c",
+      "title": "Poor Observability Coverage",
+      "description": "Overall Folder Logging coverage is 3.4%, below recommended 60.0%",
+      "details": null,
+      "clubbed": null,
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "school-fees-management-system",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "LOW_OBSERVABILITY_COVERAGE",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging statements to functions to reach 60.0% coverage",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186489",
+      "tags": [
+        "observability",
+        "monitoring",
+        "logging"
+      ],
+      "extra_data": {
+        "observability_score": 3.4482758620689653,
+        "minimum_threshold": 60.0,
+        "functions_without_logging": 28,
+        "file_issue_count": 3,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "ef5c4f4e-f554-44e5-85d9-b2867d9d13b1",
+      "title": "Critical Functions Missing Logging",
+      "description": "Critical functions without logging: 2 ",
+      "details": "Critical Function are those functions which have error, exception, process, validate, authenticate, authorize, handle type names or function contain try-except block or contains raise, error, exceptions.",
+      "clubbed": {
+        "lines": [
+          77,
+          112
+        ],
+        "function": [
+          "create",
+          "edit"
+        ]
+      },
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "fees/students.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "CRITICAL_FUNCTIONS_NO_LOGGING",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging to critical functions for better debugging and monitoring",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186550",
+      "tags": [
+        "error_handling",
+        "critical_functions",
+        "logging"
+      ],
+      "extra_data": {
+        "critical_functions": [
+          "create",
+          "edit"
+        ],
+        "critical_function_count": 2,
+        "cross_references": [
+          "0f6fe373-c3e9-49e6-910f-f5779b2292c1",
+          "9ffc0462-0dc9-4855-be61-0b23c1f1b73c",
+          "0bea42ff-a039-42f2-8425-8520f2ad55d9"
+        ],
+        "file_issue_count": 4,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "00027a7f-1678-41f9-b4f2-2b3b807cf9db",
+      "title": "Critical Functions Missing Logging",
+      "description": "Critical functions without logging: 3 ",
+      "details": "Critical Function are those functions which have error, exception, process, validate, authenticate, authorize, handle type names or function contain try-except block or contains raise, error, exceptions.",
+      "clubbed": {
+        "lines": [
+          34,
+          48,
+          64
+        ],
+        "function": [
+          "parse_amount",
+          "make_roll_no",
+          "record_payment"
+        ]
+      },
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "fees/services.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "CRITICAL_FUNCTIONS_NO_LOGGING",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging to critical functions for better debugging and monitoring",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186519",
+      "tags": [
+        "error_handling",
+        "critical_functions",
+        "logging"
+      ],
+      "extra_data": {
+        "critical_functions": [
+          "parse_amount",
+          "make_roll_no",
+          "record_payment"
+        ],
+        "critical_function_count": 3,
+        "file_issue_count": 2,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "a60ffee9-f396-4ba2-81b0-55299d1e1335",
+      "title": "Critical Functions Missing Logging",
+      "description": "Critical functions without logging: 1 ",
+      "details": "Critical Function are those functions which have error, exception, process, validate, authenticate, authorize, handle type names or function contain try-except block or contains raise, error, exceptions.",
+      "clubbed": {
+        "lines": [
+          28
+        ],
+        "function": [
+          "create"
+        ]
+      },
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "fees/payments.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "CRITICAL_FUNCTIONS_NO_LOGGING",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging to critical functions for better debugging and monitoring",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186529",
+      "tags": [
+        "error_handling",
+        "critical_functions",
+        "logging"
+      ],
+      "extra_data": {
+        "critical_functions": [
+          "create"
+        ],
+        "critical_function_count": 1,
+        "file_issue_count": 1,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "877341b5-6847-40ca-bc18-35d8aae54838",
+      "title": "Critical Functions Missing Logging",
+      "description": "Critical functions without logging: 1 ",
+      "details": "Critical Function are those functions which have error, exception, process, validate, authenticate, authorize, handle type names or function contain try-except block or contains raise, error, exceptions.",
+      "clubbed": {
+        "lines": [
+          32
+        ],
+        "function": [
+          "add_payment"
+        ]
+      },
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "fees/api.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "CRITICAL_FUNCTIONS_NO_LOGGING",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging to critical functions for better debugging and monitoring",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186537",
+      "tags": [
+        "error_handling",
+        "critical_functions",
+        "logging"
+      ],
+      "extra_data": {
+        "critical_functions": [
+          "add_payment"
+        ],
+        "critical_function_count": 1,
+        "file_issue_count": 1,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "7a87fc16-af60-4b69-a0ab-283cf20c9862",
+      "title": "Critical Functions Missing Logging",
+      "description": "Critical functions without logging: 1 ",
+      "details": "Critical Function are those functions which have error, exception, process, validate, authenticate, authorize, handle type names or function contain try-except block or contains raise, error, exceptions.",
+      "clubbed": {
+        "lines": [
+          25
+        ],
+        "function": [
+          "create"
+        ]
+      },
+      "category": "observability",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "fees/classes.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "CRITICAL_FUNCTIONS_NO_LOGGING",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging to critical functions for better debugging and monitoring",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186544",
+      "tags": [
+        "error_handling",
+        "critical_functions",
+        "logging"
+      ],
+      "extra_data": {
+        "critical_functions": [
+          "create"
+        ],
+        "critical_function_count": 1,
+        "file_issue_count": 1,
+        "category_prevalence": 8,
+        "priority_score": 61.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "6b4354fc-a158-4514-af6c-bc6a92828a4f",
+      "title": "Miscellaneous Type Checking Issue",
+      "description": "Miscellaneous Type Checking Issue -- 3 occurrence(s)",
+      "details": "Miscellaneous type checking issue. The analyzer encountered a type inconsistency that does not fit a specific category.",
+      "clubbed": {
+        "lines": [
+          27,
+          45,
+          93
+        ],
+        "messages": [
+          "Class cannot subclass \"Model\" (has type \"Any\")",
+          "Class cannot subclass \"Model\" (has type \"Any\")",
+          "Class cannot subclass \"Model\" (has type \"Any\")"
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/models.py",
+        "line_number": 27,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "misc",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Inspect the full error text and add precise type annotations or refactor dynamic code to be type-safe. If from third-party libs, add type stubs or pin versions. Use reveal_type to locate the mismatch.",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871105",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "misc",
+        "priority_score": 59.0,
+        "file_issue_count": 3,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "62e5457a-4ac3-4f5b-a7e0-f6a754096257",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 2 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          78,
+          110
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/models.py",
+        "line_number": 78,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871118",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 3,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "9ffc0462-0dc9-4855-be61-0b23c1f1b73c",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 1 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          31
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/students.py",
+        "line_number": 31,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871149",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "cross_references": [
+          "ef5c4f4e-f554-44e5-85d9-b2867d9d13b1",
+          "0f6fe373-c3e9-49e6-910f-f5779b2292c1",
+          "0bea42ff-a039-42f2-8425-8520f2ad55d9"
+        ],
+        "file_issue_count": 4,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "dd8a68d3-1e2e-4740-8835-2ac1bd455cd3",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 5 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          10,
+          22,
+          28,
+          40,
+          50
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "tests/test_api.py",
+        "line_number": 10,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871000",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "5c9bb294-513a-4731-9678-2355305ba15e",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 2 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          101,
+          139
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "fees/services.py",
+        "line_number": 101,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871129",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "749aa7eb-07d2-4971-a1c7-c950a1b4db70",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 11 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          22,
+          40,
+          46,
+          57,
+          63,
+          77,
+          86,
+          92,
+          111,
+          117,
+          126
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "tests/test_views.py",
+        "line_number": 22,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871139",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "28ec7c77-37e3-4047-ab3f-ef6a12cc8f0c",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 7 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          75,
+          84
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\"",
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "tests/test_services.py",
+        "line_number": 40,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871193",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "8490d4b5-11aa-45ee-9a02-a6c4926c8196",
+      "title": "Bad/missing type arguments",
+      "description": "Bad/missing type arguments -- 1 occurrence(s)",
+      "details": "A generic type (like List, Dict, Optional) is being used without proper type arguments or with invalid ones (e.g., List instead of List[str]).",
+      "clubbed": {
+        "lines": [
+          33
+        ],
+        "messages": [
+          "Missing type arguments for generic type \"dict\""
+        ]
+      },
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.9,
+      "location": {
+        "file_path": "tests/conftest.py",
+        "line_number": 33,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "type-arg",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Provide valid type arguments for generic types (e.g., List[str] instead of List).",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.871208",
+      "tags": [
+        "type_safety",
+        "static_analysis"
+      ],
+      "extra_data": {
+        "mypy_level": "error",
+        "error_code": "type-arg",
+        "priority_score": 59.0,
+        "file_issue_count": 1,
+        "category_prevalence": 20,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "21ecf0c0-9d88-4bb8-8825-aae40f48ab03",
+      "title": "Function is too long",
+      "description": "`<anonymous>` is 135 lines long (limit 60)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/svg-chart.js",
+        "line_number": 9,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "<anonymous>",
+        "class_name": null
+      },
+      "rule_id": "MNT-LONG-FUNCTION",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Extract the steps into named functions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.091029",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "size"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 59.0,
+        "file_issue_count": 3,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "fcfcb5a7-5c0e-465f-b197-0bc1202b6dd1",
+      "title": "Function is too complex",
+      "description": "`update` has a cyclomatic complexity of 19 (limit 10)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "medium",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/fee-form.js",
+        "line_number": 45,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "update",
+        "class_name": null
+      },
+      "rule_id": "MNT-COMPLEXITY",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Split the function into smaller ones, or replace long if/else chains with a lookup.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.098453",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "complexity"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 59.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "0a718cbf-b7ac-4a95-8025-57747687d6d4",
+      "title": "Files with Poor Observability",
+      "description": "8 file(s) have very low logging coverage (<25%).",
+      "details": null,
+      "clubbed": {
+        "File Paths": [
+          "school-fees-management-system/seed.py",
+          "fees/services.py",
+          "fees/payments.py",
+          "fees/models.py",
+          "fees/api.py",
+          "fees/reports.py",
+          "fees/classes.py",
+          "fees/students.py"
+        ],
+        "Coverage Percentages": [
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%"
+        ]
+      },
+      "category": "observability",
+      "severity": "medium",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "school-fees-management-system",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "POOR_OBSERVABILITY",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Add logging statements to improve observability across functions.",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186576",
+      "tags": [
+        "logging_coverage",
+        "observability"
+      ],
+      "extra_data": {
+        "files": [
+          {
+            "file_path": "school-fees-management-system/seed.py",
+            "score": 0.0,
+            "total_functions": 1,
+            "functions_without_logging": [
+              "seed"
+            ]
+          },
+          {
+            "file_path": "fees/services.py",
+            "score": 0.0,
+            "total_functions": 8,
+            "functions_without_logging": [
+              "format_inr",
+              "parse_amount",
+              "make_roll_no",
+              "roll_no_taken",
+              "record_payment",
+              "search_students",
+              "class_summary",
+              "overall_totals"
+            ]
+          },
+          {
+            "file_path": "fees/payments.py",
+            "score": 0.0,
+            "total_functions": 2,
+            "functions_without_logging": [
+              "index",
+              "create"
+            ]
+          },
+          {
+            "file_path": "fees/models.py",
+            "score": 0.0,
+            "total_functions": 4,
+            "functions_without_logging": [
+              "paid",
+              "balance",
+              "to_dict",
+              "to_dict"
+            ]
+          },
+          {
+            "file_path": "fees/api.py",
+            "score": 0.0,
+            "total_functions": 3,
+            "functions_without_logging": [
+              "students",
+              "add_payment",
+              "summary"
+            ]
+          },
+          {
+            "file_path": "fees/reports.py",
+            "score": 0.0,
+            "total_functions": 2,
+            "functions_without_logging": [
+              "landing",
+              "dashboard"
+            ]
+          },
+          {
+            "file_path": "fees/classes.py",
+            "score": 0.0,
+            "total_functions": 3,
+            "functions_without_logging": [
+              "index",
+              "create",
+              "delete"
+            ]
+          },
+          {
+            "file_path": "fees/students.py",
+            "score": 0.0,
+            "total_functions": 5,
+            "functions_without_logging": [
+              "index",
+              "create",
+              "detail",
+              "edit",
+              "delete"
+            ]
+          }
+        ],
+        "file_issue_count": 3,
+        "category_prevalence": 8,
+        "priority_score": 49.0,
+        "complexity_rank": 1
+      }
+    },
+    {
+      "id": "d1ca9f72-dc28-43ca-84d5-512b92b4a243",
+      "title": "Function takes too many parameters",
+      "description": "`arcPath` takes 6 parameters (limit 5)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/svg-chart.js",
+        "line_number": 34,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "arcPath",
+        "class_name": null
+      },
+      "rule_id": "MNT-MANY-PARAMS",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Group related parameters into one object.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.094157",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "design"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 49.0,
+        "file_issue_count": 3,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "a9e83c6f-7097-4f75-8fc4-9169fbc93c54",
+      "title": "Function is too long",
+      "description": "`<anonymous>` is 98 lines long (limit 60)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/fee-form.js",
+        "line_number": 9,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "<anonymous>",
+        "class_name": null
+      },
+      "rule_id": "MNT-LONG-FUNCTION",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Extract the steps into named functions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.098750",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "size"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 49.0,
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "8a74f0f2-72dd-44ed-96d5-c5b161a3e8b2",
+      "title": "Function is too long",
+      "description": "`<anonymous>` is 106 lines long (limit 60)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/payments.js",
+        "line_number": 9,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "<anonymous>",
+        "class_name": null
+      },
+      "rule_id": "MNT-LONG-FUNCTION",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Extract the steps into named functions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.086531",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "size"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 49.0,
+        "file_issue_count": 1,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "240be799-6f80-474d-8adf-eca27ffcfd94",
+      "title": "Function is too long",
+      "description": "`<anonymous>` is 92 lines long (limit 60)",
+      "details": null,
+      "clubbed": null,
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/table-filter.js",
+        "line_number": 8,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": "<anonymous>",
+        "class_name": null
+      },
+      "rule_id": "MNT-LONG-FUNCTION",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Extract the steps into named functions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "maintainability",
+      "timestamp": "2026-11-29T01:37:37.095788",
+      "tags": [
+        "rule_engine",
+        "javascript",
+        "size"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 49.0,
+        "file_issue_count": 1,
+        "category_prevalence": 20,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "0bea42ff-a039-42f2-8425-8520f2ad55d9",
+      "title": "Dictionary access without .get() method",
+      "description": "Dictionary access using [] notation without .get() method may raise KeyError",
+      "details": null,
+      "clubbed": {
+        "prefix": [
+          "form[*]"
+        ],
+        "suffix_count": [
+          2
+        ],
+        "lines": [
+          "54, 55"
+        ]
+      },
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.7,
+      "location": {
+        "file_path": "fees/students.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "DICT-ACCESS-WITHOUT-GET",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Consider using dict.get() method with default values to prevent KeyError exceptions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.893894",
+      "tags": [
+        "safe_patterns",
+        "error_prevention"
+      ],
+      "extra_data": {
+        "cross_references": [
+          "0f6fe373-c3e9-49e6-910f-f5779b2292c1",
+          "9ffc0462-0dc9-4855-be61-0b23c1f1b73c",
+          "ef5c4f4e-f554-44e5-85d9-b2867d9d13b1"
+        ],
+        "file_issue_count": 4,
+        "category_prevalence": 20,
+        "priority_score": 47.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "15bd8f42-e8eb-46a2-8e88-c1604ad62849",
+      "title": "Dictionary access without .get() method",
+      "description": "Dictionary access using [] notation without .get() method may raise KeyError",
+      "details": null,
+      "clubbed": {
+        "prefix": [
+          "body[\"payment\"][*]",
+          "body[\"student\"][*]",
+          "body[*]",
+          "r[*]",
+          "c[*]",
+          "data[*]"
+        ],
+        "suffix_count": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        "lines": [
+          "36",
+          "37",
+          "53, 54",
+          "25",
+          "53",
+          "31, 42"
+        ]
+      },
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.7,
+      "location": {
+        "file_path": "tests/test_api.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "DICT-ACCESS-WITHOUT-GET",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Consider using dict.get() method with default values to prevent KeyError exceptions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.893887",
+      "tags": [
+        "safe_patterns",
+        "error_prevention"
+      ],
+      "extra_data": {
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "priority_score": 47.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "1428dd4d-cdb4-4337-be72-1c72cd53a7c0",
+      "title": "Dictionary access without .get() method",
+      "description": "Dictionary access using [] notation without .get() method may raise KeyError",
+      "details": null,
+      "clubbed": {
+        "prefix": [
+          "data[*]"
+        ],
+        "suffix_count": [
+          9
+        ],
+        "lines": [
+          "24, 59, 65, 79, 88, 94, 113, 119, 121"
+        ]
+      },
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.7,
+      "location": {
+        "file_path": "tests/test_views.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "DICT-ACCESS-WITHOUT-GET",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Consider using dict.get() method with default values to prevent KeyError exceptions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.893867",
+      "tags": [
+        "safe_patterns",
+        "error_prevention"
+      ],
+      "extra_data": {
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "priority_score": 47.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "652dda02-6bbe-4b12-84bb-2b625b008545",
+      "title": "Dictionary access without .get() method",
+      "description": "Dictionary access using [] notation without .get() method may raise KeyError",
+      "details": null,
+      "clubbed": {
+        "prefix": [
+          "data[*]",
+          "r[*]",
+          "rows[\"Class 2\"][*]",
+          "rows[\"Class 3\"][*]",
+          "rows[\"Class 1\"][*]"
+        ],
+        "suffix_count": [
+          12,
+          1,
+          1,
+          1,
+          4
+        ],
+        "lines": [
+          "42, 43, 44, 49, 51, 57, 58, 59, 65, 66, 72, 80",
+          "90",
+          "93",
+          "94",
+          "91, 92"
+        ]
+      },
+      "category": "quality",
+      "severity": "low",
+      "confidence_score": 0.7,
+      "location": {
+        "file_path": "tests/test_services.py",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "DICT-ACCESS-WITHOUT-GET",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Consider using dict.get() method with default values to prevent KeyError exceptions.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "robustness",
+      "timestamp": "2026-11-29T01:37:43.893853",
+      "tags": [
+        "safe_patterns",
+        "error_prevention"
+      ],
+      "extra_data": {
+        "file_issue_count": 2,
+        "category_prevalence": 20,
+        "priority_score": 47.0,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "7f1bf979-aa31-4965-9845-ab186de88fda",
+      "title": "Line is too long",
+      "description": "The line is 124 characters (limit 120)",
+      "details": null,
+      "clubbed": null,
+      "category": "readability",
+      "severity": "info",
+      "confidence_score": 0.8,
+      "location": {
+        "file_path": "static/js/svg-chart.js",
+        "line_number": 89,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "RDB-LONG-LINE",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Break the line, or let a formatter (Prettier) do it.",
+      "remediation_complexity": "simple",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "readability",
+      "timestamp": "2026-11-29T01:37:37.705760",
+      "tags": [
+        "formatting",
+        "javascript",
+        "rule_engine"
+      ],
+      "extra_data": {
+        "language": "javascript",
+        "priority_score": 37.0,
+        "file_issue_count": 3,
+        "category_prevalence": 1,
+        "complexity_rank": 2
+      }
+    },
+    {
+      "id": "a3b63fd1-50cb-4faa-bd9a-f8d12b3836cb",
+      "title": "Files with Fair Observability",
+      "description": "1 file(s) have fair logging coverage (≥25%).",
+      "details": null,
+      "clubbed": {
+        "File Paths": [
+          "fees/__init__.py"
+        ],
+        "Coverage Percentages": [
+          "100.0%"
+        ]
+      },
+      "category": "observability",
+      "severity": "info",
+      "confidence_score": 0.7,
+      "location": {
+        "file_path": "school-fees-management-system",
+        "line_number": null,
+        "end_line_number": null,
+        "column": null,
+        "end_column": null,
+        "function_name": null,
+        "class_name": null
+      },
+      "rule_id": "FAIR_OBSERVABILITY",
+      "cwe_id": null,
+      "cve_id": null,
+      "code_snippet": null,
+      "remediation_guidance": "Files have a fair amount of observability. Consider adding more logging for better coverage.",
+      "remediation_complexity": "moderate",
+      "compliance_frameworks": [],
+      "owasp_category": null,
+      "source_analyzer": "observability",
+      "timestamp": "2026-11-29T01:37:36.186586",
+      "tags": [
+        "logging_coverage",
+        "observability"
+      ],
+      "extra_data": {
+        "files": [
+          {
+            "file_path": "fees/__init__.py",
+            "score": 100.0,
+            "total_functions": 1,
+            "functions_without_logging": []
+          }
+        ],
+        "file_issue_count": 3,
+        "category_prevalence": 8,
+        "priority_score": 32.0,
+        "complexity_rank": 1
+      }
+    }
+  ],
+  "analysis_metrics": [
+    {
+      "analyzer_name": "robustness",
+      "execution_time_seconds": 7.730396032333374,
+      "files_analyzed": 18,
+      "findings_count": 14,
+      "error_count": 0,
+      "warnings_count": 0,
+      "success": true,
+      "error_message": null,
+      "capped_by_severity": {}
+    },
+    {
+      "analyzer_name": "maintainability",
+      "execution_time_seconds": 0.9249069690704346,
+      "files_analyzed": 18,
+      "findings_count": 6,
+      "error_count": 0,
+      "warnings_count": 0,
+      "success": true,
+      "error_message": null,
+      "capped_by_severity": {}
+    },
+    {
+      "analyzer_name": "observability",
+      "execution_time_seconds": 0.021044015884399414,
+      "files_analyzed": 18,
+      "findings_count": 8,
+      "error_count": 0,
+      "warnings_count": 0,
+      "success": true,
+      "error_message": null,
+      "capped_by_severity": {}
+    },
+    {
+      "analyzer_name": "readability",
+      "execution_time_seconds": 1.512077808380127,
+      "files_analyzed": 18,
+      "findings_count": 1,
+      "error_count": 0,
+      "warnings_count": 0,
+      "success": true,
+      "error_message": null,
+      "capped_by_severity": {}
+    }
+  ],
+  "total_execution_time": 7.731354236602783,
+  "summary": {
+    "timestamp": "2026-11-29T01:37:43.904221",
+    "target_path": "/Users/mohdzain/Documents/GitHub/school-fees-management-system",
+    "analysis_duration": 0.0,
+    "total_findings": 29,
+    "total_analyzers": 4,
+    "successful_analyzers": 4,
+    "failed_analyzers": 0,
+    "severity_breakdown": {
+      "critical": 0,
+      "high": 8,
+      "medium": 11,
+      "low": 8,
+      "info": 2
+    },
+    "category_breakdown": {
+      "security": 0,
+      "privacy": 0,
+      "quality": 20,
+      "performance": 0,
+      "testability": 0,
+      "readability": 1,
+      "observability": 8,
+      "dependency": 0,
+      "maintainability": 0,
+      "compliance": 0
+    },
+    "risk_score": 34.06896551724138,
+    "risk_level": "LOW",
+    "files_with_issues": 15,
+    "top_problematic_files": [
+      {
+        "file": "fees/students.py",
+        "total": 4,
+        "critical": 0,
+        "high": 2
+      },
+      {
+        "file": "fees/models.py",
+        "total": 3,
+        "critical": 0,
+        "high": 1
+      },
+      {
+        "file": "school-fees-management-system",
+        "total": 3,
+        "critical": 0,
+        "high": 1
+      },
+      {
+        "file": "static/js/svg-chart.js",
+        "total": 3,
+        "critical": 0,
+        "high": 0
+      },
+      {
+        "file": "fees/services.py",
+        "total": 2,
+        "critical": 0,
+        "high": 1
+      }
+    ],
+    "remediation_complexity": {
+      "trivial": 0,
+      "simple": 17,
+      "moderate": 12,
+      "complex": 0,
+      "very_complex": 0
+    },
+    "quick_wins": 0,
+    "compliance_issues": {},
+    "analyzer_performance": {
+      "total_execution_time": 10.188424825668335,
+      "average_time_per_analyzer": 2.5471062064170837,
+      "fastest_analyzer": "observability",
+      "slowest_analyzer": "robustness",
+      "success_rate": 1.0
+    },
+    "trend_analysis": {
+      "note": "Trend analysis requires historical data",
+      "current_timestamp": "2026-11-29T01:37:36.173000",
+      "baseline_established": true
+    },
+    "analyzed_lines": 1269,
+    "final_score": 5.82,
+    "score": {
+      "method": "density",
+      "final_score": 5.82,
+      "analyzed_lines": 1269,
+      "density": 7.092,
+      "analyzers": {
+        "maintainability": 8.84,
+        "observability": 7.17,
+        "readability": 9.92,
+        "robustness": 7.15
+      }
+    }
+  },
+  "compliance_status": [],
+  "trend_data": [],
+  "analysis_config": {
+    "target_path": "/Users/mohdzain/Documents/GitHub/school-fees-management-system",
+    "file_patterns": [
+      "*.py"
+    ],
+    "exclude_patterns": [],
+    "enabled_analyzers": [],
+    "severity_threshold": "info",
+    "parallel_execution": true,
+    "timeout_seconds": 900,
+    "include_low_confidence": false,
+    "max_findings_per_analyzer": 1000
+  }
+}
