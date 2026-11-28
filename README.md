@@ -1,6 +1,7 @@
 # School Fees Management System
 
 [![tests](https://github.com/mohdzain98/school-fees-management-system/actions/workflows/tests.yml/badge.svg)](https://github.com/mohdzain98/school-fees-management-system/actions/workflows/tests.yml)
+[![revamped](https://img.shields.io/badge/revamped-2026-1f9d6b)](docs/PLAN.md)
 
 A small Flask app for tracking school fees: classes, students, payment history and a
 dashboard of what's been collected and what's still pending.
@@ -97,3 +98,7 @@ seed.py           sample data
 ## License
 
 [MIT](LICENSE)
+
+---
+
+> *An old project, revamped to look and work its best: same idea, done right.*
