@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set editing = student is defined %}
+{% block title %}{{ 'Edit ' ~ student.name if editing else 'Add student' }}{% endblock %}
+{% block body %}
+<h1 class="h3 mb-4">{{ 'Edit ' ~ student.name if editing else 'Add student' }}</h1>
+
+<div class="card" style="max-width: 720px"><div class="card-body">
+  <form method="post" id="fee-form" novalidate
+        data-paid="{{ student.paid if editing else 0 }}">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="name">Student name</label>
+        <input class="form-control" id="name" name="name" value="{{ form.name }}" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="father_name">Father's name</label>
+        <input class="form-control" id="father_name" name="father_name" value="{{ form.father_name }}" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="aadhaar">Aadhaar number</label>
+        <input class="form-control" id="aadhaar" name="aadhaar" value="{{ form.aadhaar }}"
+               inputmode="numeric" pattern="[0-9 ]{12,14}" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="class_id">Class</label>
+        <select class="form-select" id="class_id" name="class_id" required>
+          <option value="">Choose…</option>
+          {% for c in classes %}
+            <option value="{{ c.id }}" data-fee="{{ c.annual_fee }}" data-grade="{{ c.grade }}"
+                    {{ 'selected' if form.class_id == c.id|string }}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="roll_number">Roll no.</label>
+        <div class="input-group">
+          <span class="input-group-text" id="roll-prefix">#</span>
+          <input class="form-control" id="roll_number" name="roll_number" type="number" min="1"
+                 value="{{ form.roll_number }}" required>
+        </div>
+      </div>
+      <div class="col-md-{{ 6 if editing else 4 }}">
+        <label class="form-label" for="total_fee">Total fee (₹)</label>
+        <input class="form-control" id="total_fee" name="total_fee" type="number" min="0"
+               value="{{ form.total_fee }}" required>
+        <div class="form-text">Defaults to the class fee. Lower it for a discount.</div>
+        <div class="invalid-feedback"></div>
+      </div>
+      {% if not editing %}
+      <div class="col-md-4">
+        <label class="form-label" for="first_payment">First payment (₹)</label>
+        <input class="form-control" id="first_payment" name="first_payment" type="number" min="0"
+               value="{{ form.first_payment or 0 }}">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="method">Paid by</label>
+        <select class="form-select" id="method" name="method">
+          {% for m in ['cash', 'upi', 'card', 'cheque'] %}<option value="{{ m }}">{{ m|upper }}</option>{% endfor %}
+        </select>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center border-top mt-4 pt-3">
+      <div class="small" id="fee-totals" aria-live="polite"></div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary"
+           href="{{ url_for('students.detail', student_id=student.id) if editing else url_for('students.index') }}">Cancel</a>
+        <button class="btn btn-primary" type="submit">{{ 'Save changes' if editing else 'Add student' }}</button>
+      </div>
+    </div>
+  </form>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/fee-form.js') }}" defer></script>
+{% endblock %}

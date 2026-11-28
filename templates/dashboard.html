@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+  {% for label, value, cls in [
+    ('Students', '{:,}'.format(totals.students), ''),
+    ('Fees due', totals.total | inr, ''),
+    ('Collected', totals.collected | inr, 'text-collected'),
+    ('Pending', totals.pending | inr, 'text-pending'),
+  ] %}
+    <div class="col-6 col-lg-3">
+      <div class="card h-100"><div class="card-body">
+        <div class="stat-label">{{ label }}</div>
+        <div class="stat-value {{ cls }}">{{ value }}</div>
+      </div></div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-4">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6">Collected vs pending</h2>
+      <div id="fee-donut" class="chart" data-src="{{ url_for('api.summary') }}">
+        <p class="text-secondary small mb-0">Chart needs JavaScript.</p>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h6">By class</h2>
+      <div id="class-bars" class="chart"></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Class breakdown</h2>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Class</th><th class="num">Students</th><th class="num">Due</th>
+            <th class="num">Collected</th><th class="num">Pending</th><th style="width:20%">Progress</th></tr></thead>
+          <tbody>
+          {% for row in summary %}
+            <tr>
+              <td><a href="{{ url_for('students.index', class_id=row.id) }}">{{ row.name }}</a></td>
+              <td class="num">{{ row.students }}</td>
+              <td class="num">{{ row.total | inr }}</td>
+              <td class="num text-collected">{{ row.collected | inr }}</td>
+              <td class="num text-pending">{{ row.pending | inr }}</td>
+              <td>
+                {% set pct = (100 * row.collected / row.total) if row.total else 0 %}
+                <div class="progress progress-thin" role="progressbar" aria-valuenow="{{ pct|round|int }}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: {{ pct }}%"></div>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="text-secondary">No classes yet. <a href="{{ url_for('classes.index') }}">Add one</a> or run <code>make seed</code>.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Recent payments</h2>
+      <ul class="list-group list-group-flush">
+        {% for p in recent %}
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span><a href="{{ url_for('students.detail', student_id=p.student_id) }}">{{ p.student.name }}</a>
+              <span class="text-secondary small d-block">{{ p.paid_on.strftime('%d %b %Y') }} · {{ p.method|upper }}</span></span>
+            <span class="num text-collected">{{ p.amount | inr }}</span>
+          </li>
+        {% else %}
+          <li class="list-group-item px-0 text-secondary">No payments yet.</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/svg-chart.js') }}" defer></script>
+{% endblock %}

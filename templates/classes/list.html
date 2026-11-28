@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+{% block body %}
+<h1 class="h3 mb-4">Classes</h1>
+
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h6">Add a class</h2>
+  <form method="post" action="{{ url_for('classes.create') }}" class="row g-2 align-items-end">
+    <div class="col-sm-4">
+      <label class="form-label small" for="name">Name</label>
+      <input class="form-control" id="name" name="name" placeholder="Class 6" required>
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label small" for="grade">Grade no.</label>
+      <input class="form-control" id="grade" name="grade" type="number" min="1" required>
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label small" for="annual_fee">Annual fee (₹)</label>
+      <input class="form-control" id="annual_fee" name="annual_fee" type="number" min="0" required>
+    </div>
+    <div class="col-sm-3"><button class="btn btn-primary w-100">Add class</button></div>
+  </form>
+</div></div>
+
+<div class="card"><div class="card-body table-responsive">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Class</th><th class="num">Annual fee</th><th class="num">Students</th>
+      <th class="num">Collected</th><th class="num">Pending</th><th></th></tr></thead>
+    <tbody>
+    {% for row in summary %}
+      <tr>
+        <td><a href="{{ url_for('students.index', class_id=row.id) }}">{{ row.name }}</a></td>
+        <td class="num">{{ row.annual_fee | inr }}</td>
+        <td class="num">{{ row.students }}</td>
+        <td class="num text-collected">{{ row.collected | inr }}</td>
+        <td class="num text-pending">{{ row.pending | inr }}</td>
+        <td class="text-end">
+          {% if not row.students %}
+          <form method="post" action="{{ url_for('classes.delete', class_id=row.id) }}"
+                onsubmit="return confirm('Delete {{ row.name }}?')">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="text-secondary">No classes yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Students</h1>
+  <span class="text-secondary small" id="result-count" aria-live="polite">{{ students|length }} students</span>
+</div>
+
+<form class="row g-2 mb-3" method="get" id="student-filter" data-api="{{ url_for('api.students') }}"
+      data-detail-url="{{ url_for('students.detail', student_id=0) }}">
+  <div class="col-md-7">
+    <input class="form-control" type="search" name="q" id="student-search" value="{{ q }}"
+           placeholder="Search by name, father's name or roll no." aria-label="Search students" autocomplete="off">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="class_id" id="class-filter" aria-label="Filter by class">
+      <option value="">All classes</option>
+      {% for c in classes %}
+        <option value="{{ c.id }}" {{ 'selected' if class_id == c.id }}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-outline-secondary w-100" id="filter-submit">Filter</button></div>
+</form>
+
+<div class="card"><div class="card-body table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Roll no.</th><th>Name</th><th>Class</th><th class="num">Total</th>
+      <th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+    <tbody id="student-rows">
+    {% for s in students %}
+      <tr>
+        <td>{{ s.roll_no }}</td>
+        <td><a href="{{ url_for('students.detail', student_id=s.id) }}">{{ s.name }}</a>
+          <span class="d-block small text-secondary">{{ s.father_name }}</span></td>
+        <td>{{ s.school_class.name }}</td>
+        <td class="num">{{ s.total_fee | inr }}</td>
+        <td class="num text-collected">{{ s.paid | inr }}</td>
+        <td class="num {{ 'text-pending' if s.balance else 'text-secondary' }}">{{ s.balance | inr if s.balance else 'Paid' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="text-secondary">No students found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/table-filter.js') }}" defer></script>
+{% endblock %}
