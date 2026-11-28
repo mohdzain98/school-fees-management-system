@@ -5,11 +5,13 @@
 A small Flask app for tracking school fees: classes, students, payment history and a
 dashboard of what's been collected and what's still pending.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Landing page](docs/screenshots/landing.png)
 
 ## Features
 
-- **Dashboard**: school-wide totals and a donut and per-class bar chart, both hand-drawn in
+- **Landing page** at `/`: an introduction with live headline numbers and an
+  "Enter management system" button that opens the dashboard.
+- **Dashboard** at `/dashboard`: school-wide totals and a donut and per-class bar chart, both hand-drawn in
   SVG with vanilla JavaScript (no chart library).
 - **Students**: add, edit and delete students. Live search by name, father's name or roll
   number, with a class filter that updates as you type.
@@ -19,6 +21,8 @@ dashboard of what's been collected and what's still pending.
   you type, and the remaining balance is shown live. The server repeats every check.
 - **Works without JavaScript**: every page is server-rendered, and the scripts only add to it.
 - **JSON API**: the same data the scripts use, available to other clients.
+
+![Dashboard](docs/screenshots/dashboard.png)
 
 | Live search | Payment without reload | Form checks |
 |---|---|---|
@@ -75,7 +79,7 @@ fees/
   __init__.py    app factory and config
   models.py      SchoolClass, Student, Payment
   services.py    validation, payments, search, summaries
-  reports.py     dashboard
+  reports.py     landing page and dashboard
   classes.py     class management
   students.py    student CRUD
   payments.py    payment ledger and no-JS form handler

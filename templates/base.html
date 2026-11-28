@@ -17,7 +17,7 @@
   ] %}
   <nav class="navbar navbar-expand-md border-bottom bg-body">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('reports.dashboard') }}">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('reports.landing') }}">
         <img src="{{ url_for('static', filename='logo.png') }}" alt="" width="28" height="28">
         <span class="fw-semibold">School Fees</span>
       </a>
@@ -29,7 +29,7 @@
         <ul class="navbar-nav me-auto">
           {% for endpoint, label in nav %}
             <li class="nav-item">
-              <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.split('.')[0] == endpoint.split('.')[0] }}"
+              <a class="nav-link {{ 'active' if request.endpoint and (request.endpoint == endpoint if endpoint.startswith('reports') else request.endpoint.split('.')[0] == endpoint.split('.')[0]) }}"
                  href="{{ url_for(endpoint) }}">{{ label }}</a>
             </li>
           {% endfor %}

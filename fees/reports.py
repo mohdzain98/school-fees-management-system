@@ -1,8 +1,8 @@
-"""Reports blueprint: the dashboard home page.
+"""Reports blueprint: the public landing page and the dashboard.
 
-Shows school-wide fee totals, the per-class breakdown table and the
-containers that static/js/svg-chart.js fills with charts from /api/summary.
-Read-only; all numbers come from services.class_summary.
+The landing page at / introduces the app and links into it. /dashboard shows
+fee totals, the per-class table and the chart containers that
+static/js/svg-chart.js fills. Read-only; numbers come from class_summary.
 """
 
 from flask import Blueprint, render_template
@@ -15,6 +15,13 @@ bp = Blueprint("reports", __name__)
 
 
 @bp.get("/")
+def landing() -> str:
+    """Render the landing page with a few headline numbers."""
+    summary = class_summary()
+    return render_template("landing.html", totals=overall_totals(summary), class_count=len(summary))
+
+
+@bp.get("/dashboard")
 def dashboard() -> str:
     """Render the dashboard with totals, class table and recent payments."""
     summary = class_summary()

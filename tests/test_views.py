@@ -23,7 +23,8 @@ def test_pages_render(client: FlaskClient, data: dict) -> None:
     """Every main page returns 200 and shows seeded data."""
     asha_id = data["asha"].id
     for url, text in [
-        ("/", "Class 1"),
+        ("/", "Enter management system"),
+        ("/dashboard", "Class 1"),
         ("/classes/", "Class 2"),
         ("/students/", "Ravi Verma"),
         ("/payments/", "Neha Iyer"),
