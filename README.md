@@ -61,7 +61,7 @@ make hooks    # install pre-commit hooks
 make check    # what CI runs
 ```
 
-CI runs lint and tests on Python 3.11 and 3.12 for every push and pull request.
+CI runs lint and tests on Python 3.11 and 3.12 for every pull request.
 
 ## JSON API
 
