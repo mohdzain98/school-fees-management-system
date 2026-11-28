@@ -10,7 +10,7 @@ from sqlalchemy import select
 from werkzeug.wrappers import Response
 
 from fees.models import Payment, Student, db
-from fees.services import ValidationError, parse_amount, record_payment
+from fees.services import ValidationError, format_inr, parse_amount, record_payment
 
 bp = Blueprint("payments", __name__, url_prefix="/payments")
 
@@ -33,7 +33,7 @@ def create(student_id: int) -> Response:
         record_payment(
             student, amount, request.form.get("method", "cash"), request.form.get("note", "")
         )
-        flash(f"Recorded ₹{amount:,} payment.", "success")
+        flash(f"Recorded {format_inr(amount)} payment.", "success")
     except ValidationError as err:
         flash(str(err), "danger")
     return redirect(url_for("students.detail", student_id=student.id))

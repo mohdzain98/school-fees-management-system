@@ -11,6 +11,7 @@ from typing import Any
 from flask import Flask
 
 from fees.models import db
+from fees.services import format_inr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -44,10 +45,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     for module in (reports, classes, students, payments, api):
         app.register_blueprint(module.bp)
 
-    @app.template_filter("inr")
-    def inr(value: int | None) -> str:
-        """Format a whole-rupee amount with thousands separators."""
-        return f"₹{value or 0:,}"
+    app.add_template_filter(format_inr, "inr")
 
     with app.app_context():
         db.create_all()

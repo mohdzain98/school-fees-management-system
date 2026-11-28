@@ -9,6 +9,7 @@ import pytest
 from fees.services import (
     ValidationError,
     class_summary,
+    format_inr,
     make_roll_no,
     overall_totals,
     parse_amount,
@@ -93,3 +94,13 @@ def test_class_summary_and_totals(data: dict) -> None:
     assert rows["Class 3"]["students"] == 0
     totals = overall_totals(list(rows.values()))
     assert totals == {"students": 3, "total": 60000, "collected": 26000, "pending": 34000}
+
+
+@pytest.mark.parametrize(
+    "amount,expected",
+    [(0, "₹0"), (None, "₹0"), (999, "₹999"), (1000, "₹1,000"), (123456, "₹1,23,456"),
+     (12345678, "₹1,23,45,678"), (-5000, "-₹5,000")],
+)  # fmt: skip
+def test_format_inr(amount: int | None, expected: str) -> None:
+    """Uses Indian lakh/crore grouping."""
+    assert format_inr(amount) == expected

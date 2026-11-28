@@ -5,9 +5,23 @@ search and the per-class collection summary. Functions raise ValidationError
 with a user-facing message instead of letting bad input crash a route.
 """
 
+import re
+
 from sqlalchemy import func, or_, select
 
 from fees.models import PAYMENT_METHODS, Payment, SchoolClass, Student, db
+
+
+def format_inr(amount: int | None) -> str:
+    """Format whole rupees with Indian digit grouping, e.g. ₹12,34,500.
+
+    Matches the en-IN formatting used by the front-end scripts.
+    """
+    digits = str(abs(amount or 0))
+    if len(digits) > 3:
+        head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", digits[:-3])
+        digits = f"{head},{digits[-3:]}"
+    return f"{'-' if (amount or 0) < 0 else ''}₹{digits}"
 
 
 class ValidationError(ValueError):
@@ -55,7 +69,9 @@ def record_payment(student: Student, amount: int, method: str = "cash", note: st
     if method not in PAYMENT_METHODS:
         raise ValidationError(f"Payment method must be one of: {', '.join(PAYMENT_METHODS)}.")
     if amount > student.balance:
-        raise ValidationError(f"Payment exceeds the remaining balance of ₹{student.balance:,}.")
+        raise ValidationError(
+            f"Payment exceeds the remaining balance of {format_inr(student.balance)}."
+        )
     payment = Payment(student=student, amount=amount, method=method, note=note.strip()[:200])
     db.session.add(payment)
     db.session.commit()

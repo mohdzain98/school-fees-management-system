@@ -12,6 +12,7 @@ from werkzeug.wrappers import Response
 from fees.models import PAYMENT_METHODS, SchoolClass, Student, db
 from fees.services import (
     ValidationError,
+    format_inr,
     make_roll_no,
     parse_amount,
     record_payment,
@@ -46,7 +47,9 @@ def _apply_form(student: Student, form: dict) -> None:
         raise ValidationError(f"Roll number {roll_no} is already taken.")
     total_fee = parse_amount(form.get("total_fee"), "Total fee", allow_zero=True)
     if student.id and total_fee < student.paid:
-        raise ValidationError(f"Total fee can't be less than the ₹{student.paid:,} already paid.")
+        raise ValidationError(
+            f"Total fee can't be less than the {format_inr(student.paid)} already paid."
+        )
 
     student.name = form["name"].strip()
     student.father_name = form["father_name"].strip()
